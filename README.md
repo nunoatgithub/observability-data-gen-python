@@ -1,6 +1,6 @@
 # Observability Data Generator - Python
 
-A comprehensive multi-service FastAPI system designed for testing and demonstrating observability platforms with distributed tracing, metrics, and logs. This Python implementation generates realistic telemetry data across multiple communication patterns including REST APIs, synchronous Kafka messaging, database operations, Elasticsearch search operations, and gRPC communication.
+A multi-service FastAPI system designed for testing and demonstrating OTEL-compliant distributed tracing, metrics, and logs. This Python implementation generates realistic telemetry data across multiple communication patterns including REST APIs, synchronous Kafka messaging, database operations, Elasticsearch search operations, and gRPC communication.
 
 **Important Note:** This project specifically uses **synchronous (blocking) libraries** for Kafka, database, Elasticsearch, and gRPC operations with FastAPI to test observability patterns with blocking I/O operations in async contexts. This is intentionally different from typical FastAPI best practices which would use async libraries (aiokafka, asyncpg, elasticsearch-async, grpcio-async, etc.).
 
@@ -178,7 +178,7 @@ curl http://localhost:9980/rest-chain
 ```bash
 curl http://localhost:9980/kafka-rr
 ```
-**Behavior:** Uses synchronous Kafka client for inter-service communication but maintains request-reply semantics with response correlation using threading. This tests observability with blocking Kafka operations in an async web framework.
+**Behavior:** Uses synchronous Kafka client for inter-service communication but maintains request-reply semantics with response correlation using threading. This tests observability with blocking Kafka operations in an async web framework, to compare with java equivalent capabilities.
 
 #### 3. Fire-and-Forget Kafka Pattern
 ```bash
@@ -299,4 +299,4 @@ This Python implementation focuses on testing **synchronous (blocking) libraries
   - Performance impact of blocking I/O on async event loops
   - Real-world scenarios where teams gradually migrate from sync to async libraries
 
-**Note:** For production FastAPI applications, it's generally recommended to use async alternatives (aiokafka, asyncpg, async Elasticsearch, async gRPC, SQLAlchemy async mode) to avoid blocking the event loop. This project intentionally uses blocking libraries for observability testing purposes.
+**Note:** For production FastAPI applications, it's generally recommended to use async alternatives (aiokafka, asyncpg, async Elasticsearch, async gRPC, SQLAlchemy async mode) to avoid blocking the event loop. This project intentionally uses blocking libraries for observability testing purposes. TODO : add fully async equivalent implementations.
