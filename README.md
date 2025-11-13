@@ -2,7 +2,7 @@
 
 A tiny two-service FastAPI app to generate realistic telemetry (traces, metrics, logs) across REST, Kafka, PostgreSQL, Elasticsearch, and gRPC. It’s meant for demos and testing—not as a production service.
 
-Design note: This app intentionally uses blocking clients (confluent-kafka, psycopg2 + SQLAlchemy sync, elasticsearch-py, grpcio) inside FastAPI to observe trace context propagation and the impact of blocking I/O on the event loop.
+Design note: This app intentionally uses blocking clients (`confluent-kafka`, `psycopg2` + SQLAlchemy sync, `elasticsearch-py`, `grpcio`) inside FastAPI to observe traces that can be compared with its [Java](https://github.com/nunoatgithub/observability-data-gen) and [TypeScript](https://github.com/nunoatgithub/observability-data-gen-ts) project counterparts.
 
 ## Quick start
 
